@@ -36,9 +36,9 @@ def encode_image(image, secret_data):
         pixel_val = flat_pixels[i]
         bit = int(binary_secret_data[data_index])
         
-        # Logic: Clear last bit, then add our secret bit
-        # Example: 10101110 & 11111110 -> 10101110 | 00000001 -> 10101111
-        flat_pixels[i] = (pixel_val & ~1) | bit
+        # FIX: Use 254 instead of ~1 to prevent "out of bounds" error
+        # 254 is 11111110 in binary, which clears the last bit safely
+        flat_pixels[i] = (pixel_val & 254) | bit
         data_index += 1
         
     # Reshape and create new image
